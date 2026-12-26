@@ -58,6 +58,10 @@ nav a{color:var(--ink);font-weight:600;text-decoration:none;padding:10px 0}nav a
 <p class="key" id="key"></p>
 <div class="bar"><div><h2 class="h3" id="ptitle"></h2><div class="note" id="note" aria-live="polite"></div><dl class="why" id="why"></dl></div>
 <div class="steps" role="group" aria-label="Steps"><button data-s="0">Problem</button><button data-s="1">Move 1</button><button data-s="2">Move 2</button></div></div>
+<details class="more" id="fitd" open><summary>Fit it to your game</summary>
+<p class="key" style="padding:0 0 4px">Tap what is true for you right now and the plan below changes.</p>
+<div id="fit"></div><h3 class="fith" id="fith"></h3><ol class="plan" id="plan" aria-live="polite"></ol>
+<button class="btn" id="fitask">Send this to a coach</button></details>
 <details class="more"><summary>When to use it, and what can go wrong</summary><dl>
 <div><dt>When it happens</dt><dd id="r-w"></dd></div><div><dt>Go when you see this</dt><dd id="r-t"></dd></div><div><dt>What can go wrong</dt><dd class="risk" id="r-r"></dd></div></dl>
 <button class="btn" id="useit">Ask a coach about this</button></details>
@@ -65,6 +69,8 @@ nav a{color:var(--ink);font-weight:600;text-decoration:none;padding:10px 0}nav a
 </div></header>
 
 <style>
+.fitg{padding:10px 0 2px}.fitg b{display:block;font-size:14px;color:var(--soft);font-weight:600;margin-bottom:8px}.fitg .chips{margin:0}
+.fith{margin:22px 0 0;font-size:17px}.plan{margin:10px 0 0;padding-left:22px;max-width:70ch;display:grid;gap:10px}.plan li{padding-left:4px}.plan li.warn{color:#ffb4b6}
 .list{margin-top:24px}
 .list{border-top:1px solid var(--line)}
 .list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;width:100%;text-align:left;background:none;color:var(--ink);border-bottom:1px solid var(--line);border-radius:0;padding:12px 10px}
@@ -176,6 +182,47 @@ const L=(lines,x,gap,w,d)=>{const o=[[d>0?5:100,34]];lines.forEach((n,i)=>{for(l
 const T=(lines,nums,x,gap,w)=>L(lines,x,gap,w,1).map((p,i)=>[nums[i],...p]);
 const N433=[1,3,4,5,2,10,6,8,11,9,7],N4231=[1,3,4,5,2,6,8,11,10,7,9],N235=[1,4,5,3,6,2,11,10,9,8,7];
 // each move: b = our magnets, r = theirs (index), o = ball, n = pen note
+
+let F={g:0,sc:1,t:0,n:0,h:{},d:1,tr:0,e:{}},Flast='';
+const FO={f:[['g','Game',['Football Manager 27','EA SPORTS FC 27']],['sc','Score',['Winning','Level','Losing']],['t','Time',['Before 60 minutes','60 to 75','After 75']],['n','Players',['11 against 11','I have 10','They have 10']],['h','What you have',['A fast forward','A tall striker','Good passers at the back','Quick full-backs','Tired legs'],1]],
+w:[['d','Game day',['Day 1 to 5','Day 6 to 15','Day 16 or later']],['tr','Ground',['Open ground','City','Hills or mountains','Coast']],['h','What you have',['Artillery or rocket launchers','Anti-air in the stack','Helicopters','Strike aircraft','Tanks','Ships','Recon or radar'],1],['e','What they have',['Aircraft','Helicopters','Tanks','Artillery','Ships','A player who is online now'],1]]};
+function plan(){const p=P[cur],o=[],W=[],h=F.h,e=F.e;
+ if(mode=='f'){const fm=F.g==0,late=F.t==2,mid=F.t==1;o.push(G[p.t][fm?0:1]);
+  if(F.n==1)o.push(fm?'With ten, take one forward off and keep your normal tactic. In a community test of 13 changes after a red card, none beat leaving the tactic alone, and Shut Up Shop did worst.':'With ten, take a striker off and play two banks of four. Put both central midfielders on Holding with Defend and keep the line on Balanced.');
+  if(F.n==2)o.push(fm?'They have ten, so make the pitch big. Use the Exploit the Width and Play With More Patience tweaks and work the ball to the side where they are a man short.':'They have ten, so stretch them. Put a Winger on Attack on each side and switch play until a full-back is left alone.');
+  if(F.sc==0)o.push(fm?(late?'You are ahead late. Lower the mentality one step and set Time Wasting to More Often. Shut Up Shop is for the last few minutes only.':'You are ahead with time left, so keep your tactic. In community tests, defensive changes cut your own goals without clearly cutting theirs.'):(late?'You are ahead late. Lower the line to about 50 on Balanced and put both Fullbacks on Defend. Team Press does nothing in your own third in FC 27, so defend the box yourself.':'You are ahead with time left. Keep your shape and keep the ball with Short Passing build-up.'));
+  if(F.sc==2)o.push(fm?(late?'You are behind late. This is the time for Throw the Kitchen Sink. In community tests it only gained points when losing from about the 70th minute.':mid?'You are behind with time left. Use Play With More Urgency and Exploit the Width now and hold Throw the Kitchen Sink until after 70 minutes.':'You are behind early. Change one thing at a time, starting with Play With More Urgency. Throw the Kitchen Sink cost points in community tests when used this early.'):(late?'You are behind late. Switch to a saved 4-2-4 with Counter build-up and a High line, and accept the space behind you.':'You are behind with time left. Stay in your shape, lift the line to about 65 and put one more runner on Attack.'));
+  if(F.sc==1&&late&&!F.n)o.push(fm?'Level and late: decide if a point is enough. If it is, use Take a Breather. If not, use Play With More Urgency.':'Level and late: decide if a point is enough. If it is, lower the line to about 50. If not, put a second forward on Attack.');
+  if(h[0])o.push(fm?'You have a fast forward. Set Pass Reception to Pass Into Space, use a Channel Forward or Poacher, and turn on Counter-Attack in Attacking Transition.':'You have a fast forward. Use Advanced Forward on Attack with Counter build-up so the runs go in behind.');
+  if(h[1])o.push(fm?'You have a tall striker. Use a Target Forward and set Patience to Hit Early Crosses. Go Long gives you an out ball when they press.':'You have a tall striker. Use Target Forward. Headers in FC 27 need you to time the run and the contact yourself, so cross only when you control him.');
+  if(h[2])o.push(fm?'Your defenders can pass. Set Build-Up Strategy to Play Through Press with Ball-Playing Centre-Backs and a Ball-Playing Goalkeeper.':'Your defenders can pass. Use Ball-Playing Defender on Build-Up with Short Passing.');
+  else if(p.t=='Beat a high press')o.push(fm?'Your defenders are not strong passers, so set Build-Up Strategy to Bypass Press and Goal Kicks to Long.':'Your defenders are not strong passers, so use Balanced or Counter build-up and play past the press early.');
+  if(h[3])o.push(fm?'Your full-backs are quick. Use an Advanced Wing-Back on the side you attack and Overlap in Supporting Runs.':'Your full-backs are quick. Use Wingback or Attacking Wingback on one side only. Those roles cost stamina late in the match.');
+  if(h[4])o.push(fm?'Legs are tired. Make your substitutions first, then use Take a Breather, which drops to a Low Block and lowers the press and the tempo.':'Legs are tired. Change Attacking Wingback to Fullback, make your substitutions and stop sprinting with the same two players.');
+  if(fm)o.push('Keep the number of instructions low. Each one you add can lower Tactical Effectiveness.')}
+ else{const air=e[0]||e[1];
+  if(air&&!h[1])W.push(e[1]&&!e[0]?'They have helicopters and you have no anti-air in the stack. Put Mobile Anti-Air in it before you move. SAMs do not fire at helicopters.':'They have aircraft and you have no anti-air in the stack. Put it in before you move: SAMs against jets, Mobile Anti-Air against helicopters.');
+  if(!h[6])W.push('You have no recon or radar. Scout the target first. Rocket launchers cannot see their own targets.');
+  o.push(G[p.t][0]);
+  o.push(['Day 1 to 5: rocket launchers need Army Base level 4, which lands around day 5. Fight with your starting mobile artillery, infantry and gunships, and pick AI or inactive neighbours.','Day 6 to 15: rocket launchers and SAMs are in reach. Build one mixed stack of launchers, a tank in front, anti-air and a radar before you start a second.','Day 16 or later: expect jets and missiles. Keep two or three SAMs in every serious stack and start missile defence when the newspaper shows anyone researching missiles.'][F.d]);
+  o.push(['Open ground suits tanks, which hit about 50% harder on plains.','In a city, tanks lose about a quarter of their strength. Shell first, then go in with Marines or infantry and Tank Destroyers. Only infantry captures.','In mountains, tanks lose about half their strength. Use infantry and Special Forces. An armoured fighting vehicle is strong in hills.','On a coast, land Marines first and bring heavier units in through the captured port. Keep a Frigate in the fleet for air cover and check for submarines before you sail.'][F.tr]);
+  if(h[0])o.push('Use your artillery first. Give an Attack order from maximum range, pull back out of reach, then fire again on the next hourly tick.');
+  if(h[2])o.push('Send helicopters at stacks with no Mobile Anti-Air. SAMs cannot hit them.');
+  if(h[3])o.push('Send strike aircraft only at stacks with no SAM. Fly four with one fighter, which takes about a third of the hits.');
+  if(h[4]&&F.tr)o.push('Hold your tanks back on this ground and let infantry lead.');
+  if(h[5])o.push('Keep fleets to five ships with a Frigate inside for air cover.');
+  if(e[0]&&h[1])o.push('Against their aircraft, keep two or three SAMs in the stack and a fighter patrol over it.');
+  if(e[1]&&h[1])o.push('Against their helicopters you need Mobile Anti-Air or fighters. SAMs do not fire at helicopters.');
+  if(e[2])o.push('Against their tanks, use Tank Destroyers and attack helicopters, or shell them from range with launchers.');
+  if(e[3])o.push('Against their artillery, do not walk into range. Hit it with helicopters or strike aircraft, or attack from two directions at once.');
+  if(e[4])o.push('Against their ships, use submarines and naval strike fighters. Gunships do almost nothing to ships.');
+  if(e[5])o.push('They are online, so expect them to move out of the way. Shell from range and do not send a melee stack at a player who is watching.');
+  o.push('Stay at the caps: 10 land units, 5 aircraft or 5 ships in a stack. Heal anything under half health before it fights again.')}
+ return[W,o]}
+function fitText(){const o=FO[mode];return o.map(([k,l,a,m])=>m?(a.filter((_,i)=>F[k][i]).join(', ')||'')&&`${l}: ${a.filter((_,i)=>F[k][i]).join(', ').toLowerCase()}`:`${l}: ${a[F[k]].toLowerCase()}`).filter(Boolean).join('. ')}
+function fit(){const p=P[cur];if(Flast!=p.t+mode){if(Flast.slice(-1)!=mode){F.h={};F.e={}}Flast=p.t+mode;if(p.t=='Protect a one-goal lead')F.sc=0;if(p.t=='Chase an equaliser')F.sc=2;F.n=p.t=='Play with ten'?1:F.n==1?0:F.n}
+ $('fit').innerHTML=FO[mode].map(([k,l,a,m])=>`<div class="fitg"><b>${l}${m?' (tap all that apply)':''}</b><div class="chips">${a.map((t,i)=>`<button type="button" data-fk="${k}" data-fv="${i}" data-fm="${m||0}" aria-pressed="${m?!!F[k][i]:F[k]==i}">${t}</button>`).join('')}</div></div>`).join('');
+ const[W,o]=plan();$('fith').textContent=`Your plan: ${p.t.toLowerCase()}`;$('plan').innerHTML=W.map(t=>`<li class="warn">${t}</li>`).concat(o.map(t=>`<li>${t}</li>`)).join('')}
 const P=[
 {m:'f',c:'In possession',t:'Break a low block',w:'They sit in a narrow 5-4-1 around their own box.',g:'A centre-back can walk forward with nobody closing him.',k:'Both full-backs go up at once and nobody is left to stop the counter.',
  b:T([2,3,5],N235,50,15,[22,54,56]),r:L([5,4,1],93,8,40,-1),o:[52,46],f:40,s:[{n:'Five across the back. No gap in the middle.'},{n:'Pin all five defenders so none of them can step out.',b:{11:[89,5],10:[86,24],9:[88,34],8:[86,44],7:[89,63]},o:[52,46]},{n:'Overload the right side: 2 and 8 against one man.',b:{5:[66,46],2:[80,57],8:[84,49]},r:{9:[84,56]},o:[80,55]}]},
@@ -231,7 +278,7 @@ function draw(fresh){const p=P[cur],n=at(p,step),q=step?at(p,step-1):n,w=p.m=='w
  $('key').textContent=w?'Blue is you and red is them. I infantry, T tank, R rocket launcher, S SAM, M mobile anti-air, C recon, H helicopter, F fighter, B bomber. Shaded boxes mark the area that matters.':'Blue is you and red is them. Solid arrows are runs, the dashed arrow is the ball. Shaded boxes mark the area that matters.';
  const g=G[p.t],gl=w?['Your stack','Check first']:['In Football Manager 27','In EA SPORTS FC 27'];const ck=K[p.t];$('setup').innerHTML=g.concat([`${C[ck][0]} (${C[ck][2].toLowerCase()}): ${WHYC[ck]}.`]).map((t,i)=>`<dt>${gl.concat(['Coach for this job'])[i]}</dt><dd>${t}</dd>`).join('');
  $('checked').textContent=w?'Based on Supremacy: WW3, the game that used to be called Conflict of Nations, up to patch 2612-15 of 15 December 2026. Units are rebalanced most months, so check numbers on the unit card.':'Written for Football Manager 27 version 27.2.1 and EA SPORTS FC 27 after Title Update 1.3.1 of 10 December 2026. Test results quoted are from community studies, not from Tactical Command.';$('r-w').textContent=p.w;$('r-t').textContent=p.g;$('r-r').textContent=p.k;
- document.querySelectorAll('.steps button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==step))}
+ document.querySelectorAll('.steps button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==step));fit()}
 function list(){const cs=['All',...new Set(P.filter(p=>p.m==mode).map(p=>p.c))];
  $('phases').innerHTML=cs.map(c=>`<button aria-pressed="${c==phase}" data-c="${c}">${c}</button>`).join('');
  $('list').innerHTML=P.map((p,i)=>p.m==mode&&(phase=='All'||p.c==phase)?`<button data-p="${i}" aria-pressed="${i==cur}"><b>${p.t}</b><i>${p.c}</i><span>${p.w}</span></button>`:'').join('');
@@ -262,7 +309,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id=='more-sit'){$('list').classList.toggle('all');phase='All';list()}
  else if(b.id=='m-f')setMode('f');else if(b.id=='m-w')setMode('w');else if(d.s!=null){step=+d.s;draw()}
  else if(d.c){phase=d.c;list()}else if(d.p!=null){cur=+d.p;step=0;draw(1);list();$('board').scrollIntoView();setTimeout(()=>{if(step==0){step=1;draw()}},1500)}
- else if(d.k!=null){coach=+d.k;coaches()}else if(d.g){pick[d.g]=+d.v;brief()}
+ else if(d.fk){if(+d.fm)F[d.fk][d.fv]=!F[d.fk][d.fv];else F[d.fk]=+d.fv;fit()}else if(b.id=='fitask'){$('b-more').value=`${P[cur].t}. ${fitText()}`;brief();$('briefd').open=true;$('brief').scrollIntoView()}else if(d.k!=null){coach=+d.k;coaches()}else if(d.g){pick[d.g]=+d.v;brief()}
  else if(b.id=='useit'){$('b-more').value=`${P[cur].t}: ${P[cur].w}`;brief();$('briefd').open=true;$('brief').scrollIntoView()}
  else if(b.id=='copy')navigator.clipboard.writeText($('o-text').textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy brief',1600)},()=>{b.textContent='Select the text to copy'})});
 $('b-more').addEventListener('input',()=>brief());$('b-game').addEventListener('change',()=>brief());
