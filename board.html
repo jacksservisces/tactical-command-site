@@ -16,7 +16,8 @@
 <nav aria-label="Main"><a class="brand" href="index.html"><b>Tactical Command</b></a><a href="board.html" aria-current="page">Board</a><a href="situations.html">Situations</a><a href="how.html">How it works</a><a href="prices.html">Coaches and prices</a><a href="questions.html">Questions</a></nav>
 <div class="head pghead"><h1>Tactics board</h1><p>Pick your game and what is going wrong. Then tap what you have underneath.</p></div><div class="pick"><div><span class="lab" id="lab-g">Your game</span><div class="mode" role="group" aria-labelledby="lab-g"><button id="m-f" aria-pressed="true">Football</button><button id="m-w" aria-pressed="false">War game</button></div></div>
 <div class="grow"><label class="lab" for="sit">What's going wrong</label><select id="sit"></select></div></div>
-<div class="kit"><svg id="svg" role="img" aria-label="Tactics board"></svg>
+<div class="kit"><div class="zw"><svg id="svg" role="img" aria-label="Tactics board"></svg><div class="zc" id="zc" role="group" aria-label="Zoom the board"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fight">Zoom to the fight</button><button data-z="all">Whole board</button></div></div>
+<p class="key zk" id="zhint">Zoom with the buttons, pinch, or double tap. Drag the board to move around once you are zoomed in.</p>
 <p class="key" id="key"></p><ul class="legend" id="legend" hidden></ul><div class="stacks" id="stacks" hidden></div>
 <div class="bar"><div><h2 class="h3" id="ptitle"></h2><div class="note" id="note" aria-live="polite"></div><dl class="why" id="why"></dl></div>
 <div class="steps" role="group" aria-labelledby="lab-s"><span class="lab" id="lab-s" style="width:100%">Watch it step by step</span><button data-s="0">Problem</button><button data-s="1">Move 1</button><button data-s="2">Move 2</button></div></div>

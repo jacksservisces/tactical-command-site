@@ -20,6 +20,7 @@ nav a{color:var(--ink);font-weight:600;text-decoration:none;padding:10px 0}nav a
 .head p{font-size:19px}
 .kit{background:var(--glass);color:var(--ink);border-radius:14px;border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:hidden}
 .kit svg{display:block;width:100%;height:auto;max-height:68svh;user-select:none}
+.zw{position:relative}.zc{position:absolute;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:70%}.zc button{font:700 15px/1 "Sofia Sans",sans-serif;min-width:40px;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(10,14,21,.82);color:#fff;cursor:pointer}.zc button:hover{border-color:var(--acc)}.zc button:disabled{opacity:.4;cursor:default}.zc button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.zk{padding-bottom:0}#svg{touch-action:pan-y}#svg.zoomed{cursor:move;touch-action:none}
 .kit .lbl text{text-anchor:start;font-weight:600}
 .kit text{font-family:"Sofia Sans",sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .mag{cursor:grab;touch-action:none;transition:transform .7s cubic-bezier(.5,0,.2,1)}.mag.drag{transition:none;cursor:grabbing}
