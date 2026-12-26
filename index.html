@@ -53,13 +53,20 @@ nav a{color:var(--ink);font-weight:600;text-decoration:none;padding:10px 0}nav a
 <nav aria-label="Main"><b>Tactical Command</b><a href="#situations">Situations</a><a href="#coaches">Coaches</a><a href="#questions">Questions</a></nav>
 <div class="head"><h1>See the move before you make it</h1><p>Pick what's going wrong and watch the answer on the board.</p></div>
 <div class="cta"><a class="btn" href="#brief">Try a free coach</a><span>Free to start. Paid coaches from £10, paid once.</span></div>
-<div class="mode" role="group" aria-label="Game type"><button id="m-f" aria-pressed="true">Football</button><button id="m-w" aria-pressed="false">War game</button></div>
+<ol class="start">
+<li><b>Pick your game.</b> Football or war game.</li>
+<li><b>Pick what's going wrong.</b> Choose it from the list.</li>
+<li><b>Watch it.</b> Press Problem, Move 1 and Move 2 under the board.</li>
+<li><b>Make it yours.</b> Tap what you have and get a plan to read or download.</li>
+</ol>
+<div class="pick"><div><span class="lab" id="lab-g">Your game</span><div class="mode" role="group" aria-labelledby="lab-g"><button id="m-f" aria-pressed="true">Football</button><button id="m-w" aria-pressed="false">War game</button></div></div>
+<div class="grow"><label class="lab" for="sit">What's going wrong</label><select id="sit"></select></div></div>
 <div class="kit"><svg id="svg" role="img" aria-label="Tactics board"></svg>
 <p class="key" id="key"></p>
 <div class="bar"><div><h2 class="h3" id="ptitle"></h2><div class="note" id="note" aria-live="polite"></div><dl class="why" id="why"></dl></div>
-<div class="steps" role="group" aria-label="Steps"><button data-s="0">Problem</button><button data-s="1">Move 1</button><button data-s="2">Move 2</button></div></div>
+<div class="steps" role="group" aria-labelledby="lab-s"><span class="lab" id="lab-s" style="width:100%">Watch it step by step</span><button data-s="0">Problem</button><button data-s="1">Move 1</button><button data-s="2">Move 2</button></div></div>
 <details class="more" id="fitd" open><summary>Fit it to your game</summary>
-<p class="key" style="padding:0 0 4px">Tap what is true for you right now and the plan below changes.</p>
+<p class="key" style="padding:0 0 4px">Tap what is true for you right now. Your plan underneath changes straight away. When you are happy with it, press Send this to a coach, then Get my plan to read it or download it.</p>
 <div id="fit"></div><h3 class="fith" id="fith"></h3><ol class="plan" id="plan" aria-live="polite"></ol>
 <button class="btn" id="fitask">Send this to a coach</button></details>
 <details class="more" id="whend"><summary>When to use it, and what can go wrong</summary><dl>
@@ -76,6 +83,8 @@ nav a{color:var(--ink);font-weight:600;text-decoration:none;padding:10px 0}nav a
 .how li::before{content:counter(h);grid-row:1/3;color:var(--soft);font-weight:700}.how a{font-weight:700;color:var(--ink)}.how span{color:var(--soft);grid-column:2}
 #plandoc{border-top:1px solid var(--line);margin-top:22px;padding-top:22px;max-width:72ch}#plandoc h3{font-size:24px;margin:0}#plandoc h4{margin:22px 0 6px;font-size:17px}
 #plandoc p{margin:6px 0}#plandoc .g{color:var(--soft)}#plandoc ol,#plandoc ul{margin:6px 0;padding-left:22px;display:grid;gap:8px}
+.start{margin:0 0 22px;padding-left:22px;max-width:60ch;display:grid;gap:6px;color:var(--soft)}.start b{color:var(--ink)}
+.pick{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;margin-bottom:12px}.pick .mode{margin:0}.pick .grow{flex:1 1 240px;max-width:420px}.lab{display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px}
 .list{margin-top:24px}
 .list{border-top:1px solid var(--line)}
 .list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;width:100%;text-align:left;background:none;color:var(--ink);border-bottom:1px solid var(--line);border-radius:0;padding:12px 10px}
@@ -160,7 +169,7 @@ footer a{color:var(--ink)}footer .btn{margin-top:18px}footer ul{list-style:none;
 <fieldset><legend id="l-pain"></legend><div class="chips" id="c-pain"></div></fieldset>
 <fieldset><legend>What do you want out of it?</legend><div class="chips" id="c-want"></div></fieldset>
 <div class="fld"><label for="b-more">Anything else? (optional)</label><textarea id="b-more" placeholder="Your shape, who's tired, who's quick"></textarea></div></form>
-<div class="out"><h3 id="o-coach"></h3><pre id="o-text"></pre><div class="row"><button id="copy">Copy brief</button></div><p>Copy your brief, open the coach room and paste it in.</p><div class="row"><button class="btn" id="getplan">Get my plan</button></div></div></div><div id="planout" hidden><article id="plandoc" tabindex="-1"></article><div class="row" style="display:flex;gap:10px;flex-wrap:wrap;padding:6px 0 18px"><button class="btn" id="pdf">Download PDF</button></div></div></details></div></section>
+<div class="out"><h3 id="o-coach"></h3><pre id="o-text"></pre><div class="row"><button id="copy">Copy brief</button></div><p>Copy your brief, open the coach room and paste it in. Or press Get my plan to read the full plan here and download it.</p><div class="row"><button class="btn" id="getplan">Get my plan</button></div></div></div><div id="planout" hidden><article id="plandoc" tabindex="-1"></article><div class="row" style="display:flex;gap:10px;flex-wrap:wrap;padding:6px 0 18px"><button class="btn" id="pdf">Download PDF</button></div></div></details></div></section>
 
 <section class="band pr" id="coaches"><div class="in"><h2>Start free, pay only if you want more</h2>
 <table><tbody>
@@ -235,7 +244,7 @@ function plan(){const p=P[cur],o=[],W=[],h=F.h,e=F.e;
   o.push('Stay at the caps: 10 land units, 5 aircraft or 5 ships in a stack. Heal anything under half health before it fights again.')}
  return[W,o]}
 function fitText(){const o=FO[mode];return o.map(([k,l,a,m])=>m?(a.filter((_,i)=>F[k][i]).join(', ')||'')&&`${l}: ${a.filter((_,i)=>F[k][i]).join(', ').toLowerCase()}`:`${l}: ${a[F[k]].toLowerCase()}`).filter(Boolean).join('. ')}
-function fit(){const p=P[cur];if(Flast!=p.t+mode){if(Flast.slice(-1)!=mode){F.h={};F.e={}}Flast=p.t+mode;if(p.t=='Protect a one-goal lead')F.sc=0;if(p.t=='Chase an equaliser')F.sc=2;F.n=p.t=='Play with ten'?1:F.n==1?0:F.n}
+function fit(){const p=P[cur];$('sit').innerHTML=P.map((q,i)=>q.m==mode?`<option value="${i}"${i==cur?' selected':''}>${q.t}</option>`:'').join('');if(Flast!=p.t+mode){if(Flast.slice(-1)!=mode){F.h={};F.e={}}Flast=p.t+mode;if(p.t=='Protect a one-goal lead')F.sc=0;if(p.t=='Chase an equaliser')F.sc=2;F.n=p.t=='Play with ten'?1:F.n==1?0:F.n}
  $('fit').innerHTML=FO[mode].map(([k,l,a,m])=>`<div class="fitg"><b>${l}${m?' (tap all that apply)':''}</b><div class="chips">${a.map((t,i)=>`<button type="button" data-fk="${k}" data-fv="${i}" data-fm="${m||0}" aria-pressed="${m?!!F[k][i]:F[k]==i}">${t}</button>`).join('')}</div></div>`).join('');
  const[W,o]=plan();$('fith').textContent=`Your plan: ${p.t.toLowerCase()}`;$('plan').innerHTML=W.map(t=>`<li class="warn">${t}</li>`).concat(o.map(t=>`<li>${t}</li>`)).join('')}
 
@@ -337,7 +346,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
  else if(d.fk){if(+d.fm)F[d.fk][d.fv]=!F[d.fk][d.fv];else F[d.fk]=+d.fv;fit()}else if(b.id=='fitask'){$('b-more').value=`${P[cur].t}. ${fitText()}`;brief();$('briefd').open=true;$('brief').scrollIntoView()}else if(d.k!=null){coach=+d.k;coaches()}else if(d.g){pick[d.g]=+d.v;brief()}
  else if(b.id=='useit'){$('b-more').value=`${P[cur].t}: ${P[cur].w}`;brief();$('briefd').open=true;$('brief').scrollIntoView()}
  else if(b.id=='getplan')showPlan();else if(b.id=='pdf')pdfPlan(b);else if(b.id=='copy')navigator.clipboard.writeText($('o-text').textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy brief',1600)},()=>{b.textContent='Select the text to copy'})});
-$('b-more').addEventListener('input',()=>brief());$('b-game').addEventListener('change',()=>brief());
+$('sit').addEventListener('change',e=>{cur=+e.target.value;step=0;draw(1);list();setTimeout(()=>{if(step==0){step=1;draw()}},1500)});$('b-more').addEventListener('input',()=>brief());$('b-game').addEventListener('change',()=>brief());
 let g=null;$('svg').addEventListener('pointerdown',e=>{g=e.target.closest('.mag');if(g){g.classList.add('drag');$('svg').setPointerCapture(e.pointerId)}});
 $('svg').addEventListener('pointermove',e=>{if(!g)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('svg').getScreenCTM().inverse());g.style.transform=`translate(${Math.max(3,Math.min(102,p.x))}px,${Math.max(3,Math.min(65,p.y))}px)`});
 for(const t of['pointerup','pointercancel'])$('svg').addEventListener(t,()=>{g&&g.classList.remove('drag');g=null});
