@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tactics board: Tactical Command</title>
+<link rel="canonical" href="https://tacticalcommand.co.uk/board.html">
+<meta property="og:title" content="Tactical Command: see the move before you make it">
+<meta property="og:description" content="Pick what is going wrong, watch the answer on the board, then get an AI coach to fit it to your team. Free to start.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tacticalcommand.co.uk/">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="Pick your game and situation, watch the moves, tap what you have and get a plan with the screens and buttons to use in your game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.css">
+<link rel="stylesheet" href="site.css">
+</head><body>
+<header class="band top" id="board"><div class="in">
+<nav aria-label="Main"><a class="brand" href="index.html"><b>Tactical Command</b></a><a href="board.html" aria-current="page">Board</a><a href="situations.html">Situations</a><a href="how.html">How it works</a><a href="prices.html">Coaches and prices</a><a href="questions.html">Questions</a></nav>
+<div class="head pghead"><h1>Tactics board</h1><p>Pick your game and what is going wrong. Then tap what you have underneath.</p></div><div class="pick"><div><span class="lab" id="lab-g">Your game</span><div class="mode" role="group" aria-labelledby="lab-g"><button id="m-f" aria-pressed="true">Football</button><button id="m-w" aria-pressed="false">War game</button></div></div>
+<div class="grow"><label class="lab" for="sit">What's going wrong</label><select id="sit"></select></div></div>
+<div class="kit"><svg id="svg" role="img" aria-label="Tactics board"></svg>
+<p class="key" id="key"></p>
+<div class="bar"><div><h2 class="h3" id="ptitle"></h2><div class="note" id="note" aria-live="polite"></div><dl class="why" id="why"></dl></div>
+<div class="steps" role="group" aria-labelledby="lab-s"><span class="lab" id="lab-s" style="width:100%">Watch it step by step</span><button data-s="0">Problem</button><button data-s="1">Move 1</button><button data-s="2">Move 2</button></div></div>
+<details class="more" id="fitd" open><summary>Fit it to your game</summary>
+<p class="key" style="padding:0 0 4px">Tap what is true for you right now. Your plan underneath changes straight away. When you are happy with it, press Send this to a coach, then Get my plan to read it or download it.</p>
+<div id="fit"></div><h3 class="fith" id="fith"></h3><ol class="plan" id="plan" aria-live="polite"></ol><h3 class="fith" id="plh" hidden>Your players and their best roles</h3><ul class="plan" id="plp" hidden></ul><h3 class="fith" id="hwh"></h3><ol class="plan" id="hwp"></ol>
+<button class="btn" id="fitask">Send this to a coach</button></details>
+<details class="more" id="whend"><summary>When to use it, and what can go wrong</summary><dl>
+<div><dt>When it happens</dt><dd id="r-w"></dd></div><div><dt>Go when you see this</dt><dd id="r-t"></dd></div><div><dt>What can go wrong</dt><dd class="risk" id="r-r"></dd></div></dl>
+<button class="btn" id="useit">Ask a coach about this</button></details>
+<details class="more" id="setupd"><summary>Set it up in your game</summary><dl class="why" id="setup" style="grid-template-columns:1fr;gap:2px 0;margin:0"></dl><p class="key" id="checked" style="padding:12px 0 16px"></p></details></div>
+</div></header>
+<section class="band" id="brief"><div class="in"><h2>Ask a coach</h2>
+<p class="lead">Tell a coach your game and what keeps hurting you, and it writes you a plan. The first two coaches are free.</p>
+<div class="cta" style="margin:20px 0 0"><a class="btn" href="https://tactical-command.jackaucott05.chatgpt.site/coaches">Open the coach room</a></div>
+<details class="more" id="briefd"><summary>Build your brief first</summary>
+<div class="form"><form id="f" onsubmit="return false">
+<div class="fld"><label for="b-game">Game</label><select id="b-game"></select></div>
+<fieldset><legend id="l-state"></legend><div class="chips" id="c-state"></div></fieldset>
+<fieldset><legend id="l-pain"></legend><div class="chips" id="c-pain"></div></fieldset>
+<fieldset><legend>What do you want out of it?</legend><div class="chips" id="c-want"></div></fieldset>
+<div class="fld"><label for="b-more">Anything else? (optional)</label><textarea id="b-more" placeholder="Your shape, who's tired, who's quick"></textarea></div></form>
+<div class="out"><h3 id="o-coach"></h3><pre id="o-text"></pre><div class="row"><button id="copy">Copy brief</button></div><p>Copy your brief, open the coach room and paste it in. Or press Get my plan to read the full plan here and download it.</p><div class="row"><button class="btn" id="getplan">Get my plan</button></div></div></div><div id="planout" hidden><article id="plandoc" tabindex="-1"></article><div class="row" style="display:flex;gap:10px;flex-wrap:wrap;padding:6px 0 18px"><button class="btn" id="pdf">Download PDF</button></div></div></details></div></section>
+<footer class="band"><div class="in"><div><h2>One new move, every week</h2><p style="margin-top:12px">The Tactical Briefing is one email a week with one situation worked through. Unsubscribe any time.</p><a class="btn" href="https://tactical-command.jackaucott05.chatgpt.site/">Join the briefing</a></div>
+<div><ul><li><a href="board.html#board">Board</a></li><li><a href="questions.html#questions">Questions</a></li><li><a href="https://tactical-command.jackaucott05.chatgpt.site/privacy">Privacy</a></li><li><a href="https://tactical-command.jackaucott05.chatgpt.site/terms">Terms</a></li></ul><p>War-game advice covers fictional games only. Plans are written by AI coaches. Tactical Command is not connected to the makers of Football Manager, EA SPORTS FC or Supremacy: WW3. Need help? Use Command Help in the coach room.</p></div></div></footer>
+<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js"></script>
+<script>
+// Motion kit: smooth scroll, and the headline lines rise from a mask on load. No scroll reveals.
+if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if(window.Lenis){const lenis=new Lenis({anchors:true,allowNestedScroll:true});gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+ if(window.SplitText){gsap.registerPlugin(SplitText);document.fonts.ready.then(()=>{const sp=new SplitText('h1',{type:'lines',mask:'lines'});gsap.from(sp.lines,{yPercent:110,duration:.6,ease:'power3.out',stagger:.07})})}
+}
+</script></body></html>

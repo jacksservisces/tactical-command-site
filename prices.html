@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coaches and prices: Tactical Command</title>
+<link rel="canonical" href="https://tacticalcommand.co.uk/prices.html">
+<meta property="og:title" content="Tactical Command: see the move before you make it">
+<meta property="og:description" content="Pick what is going wrong, watch the answer on the board, then get an AI coach to fit it to your team. Free to start.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tacticalcommand.co.uk/">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="Two free coaches, four you pay for once and Command Pro. See what each one gives you.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.css">
+<link rel="stylesheet" href="site.css">
+</head><body>
+<header class="band top"><div class="in">
+<nav aria-label="Main"><a class="brand" href="index.html"><b>Tactical Command</b></a><a href="board.html">Board</a><a href="situations.html">Situations</a><a href="how.html">How it works</a><a href="prices.html" aria-current="page">Coaches and prices</a><a href="questions.html">Questions</a></nav>
+<div class="head pghead"><h1>Coaches and prices</h1><p>Start free and pay only if you want more.</p></div></div></header>
+<section class="band pr" id="coaches"><div class="in"><h2>Start free, pay only if you want more</h2>
+<table><tbody>
+<tr><td>Free</td><td>Situation Scout and Shape Mapper. Three full plans each.</td><td>£0</td></tr>
+<tr><td>Pay once</td><td>Four deeper coaches. Buying one also unlocks every coach before it.</td><td>£10 to £25</td></tr>
+<tr><td>Command Pro</td><td>Every coach, the scenario matrix and future premium tools.</td><td>£15 a month</td></tr>
+</tbody></table>
+<div class="cta" style="margin:22px 0 0"><a class="btn" href="board.html#brief">Try a free coach</a><a class="btn alt" href="https://tactical-command.jackaucott05.chatgpt.site/coaches#premium-coaches">Choose a paid coach</a></div>
+<details class="more"><summary>Compare all seven coaches</summary><table><tbody id="ptab"></tbody></table>
+<ul class="foot"><li>Buying a coach once also unlocks every coach before it.</li><li>Free coaches need a signed-in account and give three full plans each.</li><li>Command Pro is billed monthly and you can cancel at any time.</li><li>You see the full price before you pay, and Stripe handles your card details.</li></ul></details>
+<details class="more"><summary>See an example answer</summary>
+<p class="lead">You're 1–0 up in the 78th minute and they've gone 4-2-4. Tap a coach to read what each one gives you. What that coach adds is highlighted.</p>
+<div class="duo"><div id="clist"></div><article class="sheet" id="sheet" aria-live="polite"></article></div></details>
+</div></section>
+<footer class="band"><div class="in"><div><h2>One new move, every week</h2><p style="margin-top:12px">The Tactical Briefing is one email a week with one situation worked through. Unsubscribe any time.</p><a class="btn" href="https://tactical-command.jackaucott05.chatgpt.site/">Join the briefing</a></div>
+<div><ul><li><a href="board.html#board">Board</a></li><li><a href="questions.html#questions">Questions</a></li><li><a href="https://tactical-command.jackaucott05.chatgpt.site/privacy">Privacy</a></li><li><a href="https://tactical-command.jackaucott05.chatgpt.site/terms">Terms</a></li></ul><p>War-game advice covers fictional games only. Plans are written by AI coaches. Tactical Command is not connected to the makers of Football Manager, EA SPORTS FC or Supremacy: WW3. Need help? Use Command Help in the coach room.</p></div></div></footer>
+<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js"></script>
+<script>
+// Motion kit: smooth scroll, and the headline lines rise from a mask on load. No scroll reveals.
+if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if(window.Lenis){const lenis=new Lenis({anchors:true,allowNestedScroll:true});gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+ if(window.SplitText){gsap.registerPlugin(SplitText);document.fonts.ready.then(()=>{const sp=new SplitText('h1',{type:'lines',mask:'lines'});gsap.from(sp.lines,{yPercent:110,duration:.6,ease:'power3.out',stagger:.07})})}
+}
+</script></body></html>
