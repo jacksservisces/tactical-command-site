@@ -57,6 +57,8 @@ h2{border-left:6px solid var(--acc);padding-left:14px}.fith{color:var(--acc)}
 .pr td:last-child{color:var(--acc);font-weight:700}.kit{border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
 nav b{color:var(--acc)}.more summary::marker{color:var(--acc)}.plan li::marker{color:var(--acc);font-weight:700}
 .list button i{color:var(--acc)}
+.legend{list-style:none;margin:0;padding:4px 16px 12px;display:grid;gap:6px 18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));font-size:15px;color:var(--soft)}.legend li{display:flex;gap:8px;align-items:center}.legend b{color:var(--ink)}.legend img{border-radius:2px;flex:none}
+.legend i{flex:none;width:24px;height:12px;border-radius:2px}.k1{border-top:3px dashed #ffe27a;height:0!important}.k2{background:#f3ead2}.k3{background:#3f7bff}.k4{background:#e5484d}
 .list{margin-top:24px}
 .list{border-top:1px solid var(--line)}
 .list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;width:100%;text-align:left;background:none;color:var(--ink);border-bottom:1px solid var(--line);border-radius:0;padding:12px 10px}
