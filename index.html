@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tactical Command: see the move before you make it</title>
+<link rel="canonical" href="https://tacticalcommand.co.uk/">
+<meta property="og:title" content="Tactical Command: see the move before you make it">
+<meta property="og:description" content="Pick your situation, watch the answer on the board, then get an AI coach to fit it to your team. Free to start.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tacticalcommand.co.uk/">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="Tactics coaching for Football Manager 2026, EA SPORTS FC 26, your own matches and fictional war games. Pick your situation, watch the answer on the board, then get an AI coach to fit it to your team. Free to start.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.css">
+<style>
+:root{color-scheme:dark;--bg:#0a0e15;--ink:#e9eef7;--soft:#9aa6ba;--line:rgba(255,255,255,.14);--pane:rgba(255,255,255,.055);--glass:rgba(255,255,255,.07);--blue:#8fb0ff;--link:#8fb0ff;--red:#e5484d}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg) repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 72px) fixed;color:var(--ink);font:17px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,68px)}h2{font-size:clamp(36px,4.6vw,52px)}h3{font-size:27px}p{margin:0;max-width:66ch}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+button,.btn{font:700 17px/1.2 "Sofia Sans",sans-serif;min-height:44px;cursor:pointer;border-radius:6px;border:0}
+.btn{display:inline-flex;align-items:center;padding:12px 20px;background:var(--blue);color:#0a0e15;text-decoration:none;white-space:nowrap}
+.glass{background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+:focus-visible{outline:3px solid #ffb700;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{color:var(--ink);padding-top:14px;border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin-bottom:clamp(20px,3vw,36px)}
+nav b{font:800 28px/1 "Sofia Sans Extra Condensed",sans-serif;margin-right:auto}
+nav a{color:var(--ink);font-weight:600;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.head{margin-bottom:22px}.head h1{margin-bottom:14px}
+.head p{font-size:19px}
+.kit{background:var(--glass);color:var(--ink);border-radius:14px;border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:hidden}
+.kit svg{display:block;width:100%;height:auto;max-height:68svh;user-select:none}
+.kit text{font-family:"Sofia Sans",sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.mag{cursor:grab;touch-action:none;transition:transform .7s cubic-bezier(.5,0,.2,1)}.mag.drag{transition:none;cursor:grabbing}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.bar>div:first-child{flex:1 1 300px}.h3{font-size:27px}.bar .h3{margin-bottom:3px}.note{font:600 18px/1.35 "Sofia Sans",sans-serif;color:var(--blue);min-height:50px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}.steps button,.mode button{background:rgba(255,255,255,.09);color:var(--ink);padding:0 16px}
+[aria-pressed=true]{background:var(--ink)!important;color:#0a0e15!important}
+.mode{display:flex;gap:6px;margin-bottom:12px}.cta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:26px}.cta span{color:var(--soft)}
+@media(max-width:700px){nav b{flex-basis:100%}.steps{width:100%}.steps button{flex:1;padding:0 8px}}
+</style>
+<header class="band top" id="board"><div class="in">
+<nav aria-label="Main"><b>Tactical Command</b><a href="#situations">Situations</a><a href="#coaches">Coaches</a><a href="#brief">Ask a coach</a><a href="#prices">Prices</a></nav>
+<div class="head"><h1>See the move before you make it</h1><p>Pick the situation you're stuck in, watch the answer on the board, then get a coach to fit it to your team.</p></div>
+<div class="cta"><a class="btn" href="#brief">Try a free coach</a><span>Free to start. Paid coaches from £10, paid once.</span></div>
+<div class="mode" role="group" aria-label="Game type"><button id="m-f" aria-pressed="true">Football</button><button id="m-w" aria-pressed="false">War game</button></div>
+<div class="kit"><svg id="svg" role="img" aria-label="Tactics board"></svg>
+<div class="bar"><div><h2 class="h3" id="ptitle"></h2><div class="note" id="note" aria-live="polite"></div></div>
+<div class="steps" role="group" aria-label="Steps"><button data-s="0">Problem</button><button data-s="1">Move 1</button><button data-s="2">Move 2</button></div></div></div>
+</div></header>
+
+<style>
+.sit{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;margin-top:28px}
+.list{border-top:1px solid var(--line)}
+.list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;width:100%;text-align:left;background:none;color:var(--ink);border-bottom:1px solid var(--line);border-radius:0;padding:12px 10px}
+.list button span{font-weight:400;color:var(--soft);grid-column:1}.list button i{font-style:normal;font-weight:600;color:var(--soft);grid-row:1;grid-column:2}
+.list button:hover{background:var(--pane)}.list [aria-pressed=true],#clist [aria-pressed=true]{background:rgba(255,255,255,.17)!important;color:var(--ink)!important}
+.read{align-self:start;position:sticky;top:16px;display:grid;gap:18px}.read dl{margin:0;display:grid;gap:14px}.read dt{font-weight:700}.read dd{margin:0;color:var(--soft)}
+.read dd.risk{color:#ff9a9d}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips button{background:var(--pane);color:var(--ink);padding:0 16px}
+@media(max-width:800px){.sit{grid-template-columns:1fr}.read{position:static;order:-1}}
+</style>
+<section class="band" id="situations"><div class="in"><h2>Start with what's going wrong</h2>
+<div class="chips" id="phases" role="group" aria-label="Filter situations"></div>
+<div class="sit"><div class="list" id="list"></div><div class="read"><h3 id="rtitle"></h3><dl>
+<div><dt>When it happens</dt><dd id="r-w"></dd></div><div><dt>Go when you see this</dt><dd id="r-t"></dd></div><div><dt>What can go wrong</dt><dd class="risk" id="r-r"></dd></div></dl>
+<div><button class="btn" id="useit">Ask a coach about this</button></div></div></div></div></section>
+
+<style>
+.co{border-block:1px solid var(--line)}.co .lead{margin-top:14px;font-size:19px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;margin-top:28px;align-items:start}
+#clist{display:grid;gap:6px;position:sticky;top:16px}
+#clist button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;text-align:left;background:var(--glass);color:var(--ink);padding:11px 14px}
+#clist span{grid-column:1;font-weight:400;color:var(--soft)}#clist i{font-style:normal;grid-column:2;grid-row:1/3;align-self:center}
+
+.sheet{background:var(--glass);color:var(--ink);padding:clamp(18px,3vw,34px);border-radius:14px;border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.sheet .q{font:600 20px/1.35 "Sofia Sans",sans-serif;color:var(--blue);margin:6px 0 8px}
+.sheet section{padding:14px 0;border-top:1px solid var(--line)}.sheet section h4{margin:0 0 4px;font-size:18px}
+.sheet section.new{background:rgba(143,176,255,.13);margin-inline:-14px;padding-inline:14px}.sheet ul{margin:0;padding-left:20px}
+.sheet small{font-size:14px;color:var(--soft)}.sheet table{border-collapse:collapse;width:100%;font-size:16px}.sheet td,.sheet th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.sheet p.no{color:var(--soft);padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:800px){.duo{grid-template-columns:1fr}#clist{position:static}}
+</style>
+<section class="band co" id="coaches"><div class="in"><h2>One problem, seven coaches</h2>
+<p class="lead">You're 1–0 up in the 78th minute and they've gone 4-2-4. Tap a coach to read what each one gives you. What that coach adds is highlighted.</p>
+<div class="duo"><div id="clist"></div><article class="sheet" id="sheet" aria-live="polite"></article></div></div></section>
+
+<style>
+.form{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 56px;margin-top:28px}
+fieldset{border:0;padding:0;margin:0 0 20px}legend,label{font-weight:700;padding:0;margin-bottom:8px;display:block}
+fieldset .chips{margin:0}
+input,select,textarea{font:16px/1.4 "Sofia Sans",sans-serif;width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.05);color:var(--ink)}
+select option{background:#141a26;color:#e9eef7}
+textarea{min-height:92px;resize:vertical}.fld{margin-bottom:20px}
+.out{border-top:1px solid var(--line);color:var(--ink);padding:22px 0 0;align-self:start;position:sticky;top:16px}.out h3{margin-bottom:12px}
+.out pre{white-space:pre-wrap;font:600 17px/1.5 "Sofia Sans",sans-serif;color:var(--blue);margin:0 0 18px}.out .row{display:flex;flex-wrap:wrap;gap:10px}.out .row button{background:rgba(255,255,255,.09);color:var(--ink);padding:0 18px}
+.out p{font-size:15px;margin-top:14px}
+@media(max-width:800px){.form{grid-template-columns:1fr}.out{position:static}}
+</style>
+<section class="band" id="brief"><div class="in"><h2>Tell the coach what is going on</h2>
+<div class="form"><form id="f" onsubmit="return false">
+<div class="fld"><label for="b-game">Game</label><select id="b-game"></select></div>
+<fieldset><legend id="l-state"></legend><div class="chips" id="c-state"></div></fieldset>
+<fieldset><legend id="l-pain"></legend><div class="chips" id="c-pain"></div></fieldset>
+<fieldset><legend>What do you want out of it?</legend><div class="chips" id="c-want"></div></fieldset>
+<div class="fld"><label for="b-more">Anything else? (optional)</label><textarea id="b-more" placeholder="Your shape, who's tired, who's quick"></textarea></div></form>
+<div class="out"><h3 id="o-coach"></h3><pre id="o-text"></pre><div class="row"><button id="copy">Copy brief</button><a class="btn" href="https://tactical-command.jackaucott05.chatgpt.site/coaches">Open the coach room</a></div><p>Copy your brief, open the coach room and paste it in.</p></div></div></div></section>
+
+<style>
+.pr{color:var(--ink);border-top:1px solid var(--line)}.pr table{width:100%;border-collapse:collapse;margin-top:24px}
+.pr td{padding:15px 12px 15px 0;border-bottom:1px solid var(--line);vertical-align:baseline}.pr td:first-child{font:800 27px/1.1 "Sofia Sans Extra Condensed",sans-serif}
+.pr td:nth-child(2){color:var(--soft)}.pr td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-right:0}.pr tr:last-child td{border:0}.btn.alt{background:rgba(255,255,255,.09);color:var(--ink)}.pr .foot{color:var(--soft);margin:18px 0 24px;padding-left:20px;max-width:66ch}.pr .foot li{margin-bottom:4px}
+footer{border-top:1px solid var(--line);color:var(--ink)}footer .in{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+footer a{color:var(--ink)}footer .btn{margin-top:18px}footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 24px}footer li a{display:inline-block;padding:10px 0}
+@media(max-width:700px){footer .in{grid-template-columns:1fr}.pr tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--line);padding:12px 0}.pr td{border:0;padding:0}.pr td:nth-child(2){grid-column:1/-1;grid-row:2;color:var(--soft);padding-top:4px}}
+</style>
+
+<style>
+.qa details{border-bottom:1px solid var(--line);max-width:820px}.qa details:first-of-type{border-top:1px solid var(--line);margin-top:24px}
+.qa summary{cursor:pointer;font-weight:700;font-size:19px;padding:16px 0;min-height:44px}.qa details p,.qa details ul{color:var(--soft);padding-bottom:16px;margin:0}
+.qa details ul{padding-left:20px;max-width:66ch}.qa details li{margin-bottom:6px}.qa h3{margin:40px 0 0}.qa .flag{margin-top:10px;color:var(--soft);font-size:15px}
+.qa mark{background:rgba(143,176,255,.18);color:var(--ink);padding:0 4px;border-radius:3px}
+</style>
+<section class="band pr" id="prices"><div class="in"><h2>Start free, pay once, or have everything monthly</h2><table><tbody id="ptab"></tbody></table>
+<ul class="foot"><li>Buying a coach once also unlocks every coach before it.</li><li>Free coaches need a signed-in account and give three full plans each.</li><li>Command Pro is billed monthly and you can cancel at any time.</li><li>You see the full price before you pay, and Stripe handles your card details.</li></ul>
+<div class="cta"><a class="btn" href="#brief">Try a free coach</a><a class="btn alt" href="https://tactical-command.jackaucott05.chatgpt.site/coaches#premium-coaches">Choose a paid coach</a></div></div></section>
+<section class="band qa" id="questions"><div class="in"><h2>Before you start</h2>
+<details><summary>Do I need an account?</summary><p>Yes. The two free coaches need a signed-in account, and each one gives you three full plans. The board and the situation library are open to everyone.</p></details>
+<details><summary>What happens after my three free plans?</summary><p>You keep the board and the situation library. For more plans, buy a coach once or take Command Pro.</p></details>
+<details><summary>Is it one payment or a subscription?</summary><p>You pick whichever suits you: four coaches are one payment each, from £10 to £25, and buying one also unlocks every coach before it. Command Pro is £15 a month and includes every coach, the scenario matrix and future premium tools.</p></details>
+<details><summary>Can I cancel Command Pro?</summary><p>Yes, at any time. It runs until you cancel.</p></details>
+<details><summary>Which games does it cover?</summary><p>Football Manager 2026, EA SPORTS FC 26, match breakdowns and coaching your own team. The war-game side covers Conflict of Nations and other fictional war games.</p></details>
+<details><summary>Does the war-game advice cover anything outside games?</summary><p>No. It covers fictional games and simulations only.</p></details>
+<details><summary>Who writes the plans?</summary><p>AI coaches write them from what you tell them. Check each plan against what you see in your own game, and change it when the game changes.</p></details>
+<details><summary>Where do I get help?</summary><p>Use Command Help in the coach room. Never send passwords or card numbers.</p></details>
+
+</div></section>
+<footer class="band"><div class="in"><div><h2>One new move, every week</h2><p style="margin-top:12px">The Tactical Briefing is one email a week with one situation worked through. Unsubscribe any time.</p><a class="btn" href="https://tactical-command.jackaucott05.chatgpt.site/">Join the briefing</a></div>
+<div><ul><li><a href="#board">Board</a></li><li><a href="#questions">Questions</a></li><li><a href="https://tactical-command.jackaucott05.chatgpt.site/privacy">Privacy</a></li><li><a href="https://tactical-command.jackaucott05.chatgpt.site/terms">Terms</a></li></ul><p>War-game advice covers fictional games only. Plans are written by AI coaches. Need help? Use Command Help in the coach room.</p></div></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// rows of magnets: back line first. d=1 plays left to right, d=-1 the other way
+const L=(lines,x,gap,w,d)=>{const o=[[d>0?5:100,34]];lines.forEach((n,i)=>{for(let k=0;k<n;k++)o.push([x+d*gap*i,n<2?34:34-(w[i]||w)/2+(w[i]||w)*k/(n-1)])});return o};
+const T=(lines,nums,x,gap,w)=>L(lines,x,gap,w,1).map((p,i)=>[nums[i],...p]);
+const N433=[1,3,4,5,2,10,6,8,11,9,7],N4231=[1,3,4,5,2,6,8,11,10,7,9],N235=[1,4,5,3,6,2,11,10,9,8,7];
+// each move: b = our magnets, r = theirs (index), o = ball, n = pen note
+const P=[
+{m:'f',c:'In possession',t:'Break a low block',w:'They sit in a narrow 5-4-1 around their own box.',g:'A centre-back can walk forward with nobody closing him.',k:'Both full-backs go up at once and nobody is left to stop the counter.',
+ b:T([2,3,5],N235,50,15,[22,54,56]),r:L([5,4,1],93,8,40,-1),o:[52,46],f:40,s:[{n:'Five across the back. No gap in the middle.'},{n:'Pin all five defenders so none of them can step out.',b:{11:[89,5],10:[86,24],9:[88,34],8:[86,44],7:[89,63]},o:[52,46]},{n:'Overload the right side: 2 and 8 against one man.',b:{5:[66,46],2:[80,57],8:[84,49]},r:{9:[84,56]},o:[80,55]}]},
+{m:'f',c:'Build-up',t:'Beat a high press',w:'Their front three lock onto your centre-backs and keeper.',g:'Their winger jumps inside onto a centre-back.',k:'A flat back line. One runner screens every pass.',
+ b:T([4,3,3],N433,18,17,[54,24,52]),r:L([4,3,3],62,19,46,-1),o:[8,34],f:0,s:[{n:'Three of them on your back line. No easy pass.'},{n:'Drop 6 between the centre-backs. Now it is three v three plus the keeper.',b:{6:[15,34],4:[17,18],5:[17,50]},r:{9:[22,34]},o:[15,32]},{n:'Their winger jumped in, so 2 is free on the far side.',b:{2:[34,63]},r:{10:[20,46]},o:[34,61]}]},
+{m:'f',c:'Transition',t:'Counter with control',w:'You win it back while their full-backs are up the pitch.',g:'Your first pass gets out of the pressure.',k:'Forcing the first ball forward to a man on his own.',
+ b:T([4,2,3,1],N4231,20,13,[48,16,46]),r:L([2,3,4,1],68,14,50,-1),o:[33,20],f:26,s:[{n:'6 wins it. Both their full-backs are gone.'},{n:'9 runs at the near centre-back and holds him there.',b:{9:[66,22],11:[56,8]},r:{1:[72,20]},o:[46,34]},{n:'10 goes into the space beside him.',b:{10:[74,38],7:[70,58]},r:{2:[80,46]},o:[72,40]}]},
+{m:'f',c:'Transition',t:'Stop the counter',w:'You lose it with five players ahead of the ball.',g:'The ball is lost in the middle.',k:'Both centre-backs chase the same runner.',
+ b:T([2,3,5],N235,42,16,[22,48,54]),r:L([4,4,2],90,13,46,-1),o:[72,34],f:26,s:[{n:'Lost in the middle. Two of theirs ready to run.'},{n:'Nearest man slows the ball down. He does not dive in.',b:{9:[74,32],10:[70,26]},o:[72,34]},{n:'6 blocks the straight pass. 4 and 5 drop together.',b:{6:[56,34],4:[32,24],5:[32,44],3:[48,20],2:[48,48]},r:{9:[54,24],10:[54,44]},o:[70,36]}]},
+{m:'f',c:'Game state',t:'Protect a one-goal lead',w:'Ten minutes left and they are crossing early.',g:'The ball goes backwards or out wide.',k:'Dropping onto your six-yard box and inviting another cross.',
+ b:T([5,4,1],[1,3,4,6,5,2,11,8,10,7,9],20,14,52),r:L([2,4,4],66,16,58,-1),o:[42,60],f:0,s:[{n:'Four up front for them. They want crosses.'},{n:'Keep 9 close enough to get out to.',b:{9:[44,40],10:[32,42],7:[36,58]},o:[42,60]},{n:'Guard the cutback first, then the cross.',b:{8:[20,34],10:[24,44],2:[18,58],5:[13,44],6:[12,34],4:[13,25]},r:{7:[12,38],8:[20,60]},o:[21,62]}]},
+{m:'f',c:'Game state',t:'Chase an equaliser',w:'One down with fifteen minutes to go.',g:'Their wide midfielder stops tracking back.',k:'Pulling midfielders off before you have them pinned in.',
+ b:T([3,2,5],[1,4,5,2,6,8,11,10,9,7,3],50,15,[40,18,58]),r:L([4,4,2],95,12,44,-1),o:[65,43],f:37,s:[{n:'They are deep. Their right side has stopped running.'},{n:'Get a second man in the box next to 9.',b:{10:[92,28],9:[92,38]},o:[65,43]},{n:'Keep one defender free to step in and go again.',b:{5:[68,34],3:[90,62]},r:{4:[92,56]},o:[88,61]}]},
+{m:'f',c:'Game state',t:'Play with ten',w:'Red card with the match level.',g:'They send both full-backs forward.',k:'Pressing man for man over the whole pitch.',
+ b:T([4,4,1],[1,3,4,5,2,11,6,8,7,9],22,13,46),r:L([2,3,5],68,17,56,-1),o:[60,34],f:4,s:[{n:'You are one short and they have the whole width.'},{n:'Close the middle first. Give them the sides.',b:{3:[20,18],4:[18,28],5:[18,40],2:[20,50],11:[33,20],6:[31,29],8:[31,39],7:[33,48]},o:[60,34]},{n:'11 stays narrow and becomes the second way out.',b:{11:[52,12],9:[56,30]},r:{3:[46,10]},o:[50,14]}]},
+{m:'f',c:'Their shape',t:'Exploit a narrow diamond',w:'Four of them own the middle but leave the sides open.',g:'Their midfielder runs out to your full-back.',k:'Crossing before anyone is in the box.',
+ b:T([4,3,3],N433,34,18,[56,24,56]),r:L([4,1,2,1,2],87,9,[42,0,24,0,20],-1),o:[36,60],f:30,s:[{n:'Crowded middle, empty wings.'},{n:'7 stays on the touchline and stretches them.',b:{7:[74,65],2:[46,61]},r:{7:[56,58]},o:[46,59]},{n:'8 runs outside the man who jumped.',b:{8:[76,54],9:[84,32]},r:{4:[82,62]},o:[74,56]}]},
+{m:'f',c:'Their shape',t:'Move a back five',w:'Wing-backs stay low and guard the sides.',g:'Their outside centre-back follows you into midfield.',k:'Five attackers standing in one flat line.',
+ b:T([3,1,6],[1,4,5,2,6,11,10,9,8,7,3],52,14,[40,0,58]),r:L([5,3,2],92,12,48,-1),o:[66,34],f:37,s:[{n:'Five at the back, and standing still will not move them.'},{n:'Swap 11 and 10. One comes short, one goes wide.',b:{10:[72,22],11:[86,6]},r:{2:[80,22]},o:[72,24]},{n:'He followed, so run into the hole he left.',b:{9:[91,22]},r:{3:[92,30]},o:[89,20]}]},
+{m:'f',c:'Set pieces',t:'Corner without the counter',w:'Your corner, and they have two quick lads waiting.',g:'The second ball drops outside the box.',k:'Sending both full-backs into the box.',
+ b:[[1,20,34],[4,95,30],[5,96,38],[9,93,34],[6,90,42],[10,90,26],[11,87,34],[7,101,65],[8,84,50],[3,72,18],[2,72,48]],r:[[103,34],[99,30],[99,35],[99,40],[96,26],[94,42],[92,30],[91,38],[88,26],[66,22],[66,46]],o:[103.5,66.5],f:37,s:[{n:'Two of theirs are waiting to run.'},{n:'2 and 3 stand goal-side of them.',b:{2:[60,46],3:[60,22]},o:[103.5,66.5]},{n:'8 waits on the edge for the second ball.',b:{8:[80,36]},o:[81,38]}]},
+{m:'w',c:'Defence',t:'Hold a crossing',w:'A bigger armoured stack is heading for your bridge.',g:'Their column starts crossing the river.',k:'Every unit on the bridge, so one air strike hurts all of them.',
+ b:[['A',26,30],['A',22,40],['I',40,30],['I',40,42],['D',30,50],['P',14,34]],r:[[78,30],[78,38],[72,34],[84,26],[84,42]],rl:['A','A','A','I','P'],o:[53,36],f:18,s:[{n:'They have more armour. The river is your friend.'},{n:'Infantry on the bank, anti-air behind it.',b:{2:[46,28],3:[46,44],4:[38,37]},r:{2:[62,35]}},{n:'Hit them half way over, with armour from both sides.',b:{0:[44,18],1:[44,55],5:[52,24]},r:{2:[55,36],0:[62,32],1:[62,39]}}]},
+{m:'w',c:'Attack',t:'Break a stacked front',w:'They have piled most of their army into one city.',g:'Your scouting shows the towns behind it are empty.',k:'Going so far round that your supply line gets cut.',
+ b:[['A',30,20],['A',30,28],['I',36,38],['I',36,46],['P',18,30],['D',24,42]],r:[[70,36],[74,34],[72,40],[76,39],[92,22]],rl:['A','A','I','D','I'],o:[72,37],f:34,s:[{n:'One huge stack. Do not hit it head on.'},{n:'Infantry holds it in place from the front.',b:{2:[60,34],3:[60,42],5:[52,38]}},{n:'Armour goes round and takes the empty town.',b:{0:[88,14],1:[84,18],4:[70,20]}}]},
+{m:'w',c:'Defence',t:'Survive air attacks',w:'Their bombers hit you every few hours.',g:'The same planes come back on the same route.',k:'Spreading anti-air so thin that none of it works.',
+ b:[['D',20,18],['D',22,54],['P',14,36],['I',34,30],['I',34,42],['A',28,36]],r:[[86,24],[88,34],[86,44],[72,36]],rl:['P','P','P','I'],o:[31,36],f:4,s:[{n:'Three bombers, same route every time.'},{n:'Put both anti-air units with the stack they want.',b:{0:[37,32],1:[37,40]},r:{0:[58,31],1:[60,36],2:[58,41]}},{n:'Fighter patrols the route and catches them going home.',b:{2:[50,24]},r:{0:[74,28],1:[78,36],2:[74,44]}}]},
+{m:'w',c:'Attack',t:'Fight on two fronts',w:'Two neighbours attack you on the same day.',g:'One of them runs out of healthy units first.',k:'Splitting evenly and losing slowly to both.',
+ b:[['A',46,30],['A',48,38],['I',40,24],['I',56,44],['D',50,34],['P',44,42]],r:[[14,20],[16,28],[88,44],[92,50],[86,54]],rl:['I','A','A','A','I'],o:[50,34],f:16,s:[{n:'Weak on the left, strong on the right.'},{n:'Dig in on the strong side and slow them down.',b:{3:[68,44],4:[62,48]},r:{2:[78,45]}},{n:'Everything else finishes the weak side first.',b:{0:[24,22],1:[26,30],2:[22,14],5:[30,24]}}]}
+];
+const pitch='<g fill="none" stroke="#8b96a8" stroke-width=".45"><rect x="1" y="1" width="103" height="66"/><path d="M52.5 1V67M1 14H17.5V54H1M104 14H87.5V54H104M1 25H6.5V43H1M104 25H98.5V43H104"/><circle cx="52.5" cy="34" r="9"/></g>',
+map='<path d="M0 0H105V68H0Z" fill="#0d131d"/><path d="M-2 6C14 -2 30 6 46 3S84 -3 107 5V62C90 70 76 62 58 66S18 71 -2 61Z" fill="#141c2a" stroke="#5b6880" stroke-width=".5"/><path d="M56 3C50 14 57 22 53 34S59 54 54 66" fill="none" stroke="#2f5f86" stroke-width="3"/><path d="M50 36H57" stroke="#9aa6ba" stroke-width="2"/><g fill="none" stroke="#3a475c" stroke-width=".35" stroke-dasharray="1.2 1.2"><path d="M28 5C24 22 32 40 26 65M0 34H52M76 3C80 24 70 44 78 64M56 34H105"/></g><g fill="#9aa6ba"><rect x="70" y="47" width="2.4" height="2.4"/><rect x="90" y="9" width="2.4" height="2.4"/><rect x="12" y="46" width="2.4" height="2.4"/><rect x="30" y="8" width="2.4" height="2.4"/></g>';
+let mode='f',cur=0,step=2,phase='All',coach=2,pos;
+const key=(p,b,i)=>p.m=='f'?b[0]:i;
+const at=(p,s)=>{const B=p.b.map(b=>[b[1],b[2]]),R=p.r.map(a=>[...a]);let o=p.o;for(let i=0;i<=s;i++){const q=p.s[i];p.b.forEach((b,j)=>{const v=q.b&&q.b[key(p,b,j)];if(v)B[j]=v});R.forEach((_,j)=>{const v=q.r&&q.r[j];if(v)R[j]=v});if(q.o)o=q.o}const A=B.concat(R),z=p.m=='w'?6.4:6,V=A.map((a,i)=>i<B.length?B[i]=[...a]:R[i-B.length]);for(let t=0;t<30;t++)for(let i=0;i<V.length;i++)for(let j=0;j<i;j++){const x=V[i][0]-V[j][0],y=V[i][1]-V[j][1],l=Math.hypot(x,y)||.1;if(l<z){const h=(z-l)/2/l;V[i][0]+=x*h;V[j][0]-=x*h;V[i][1]+=(y||.1)*h;V[j][1]-=(y||.1)*h}}return{B,R,o}};
+function draw(fresh){const p=P[cur],n=at(p,step),q=step?at(p,step-1):n,w=p.m=='w',small=$('svg').clientWidth<560,s=$('svg');
+ s.setAttribute('viewBox',small?`${p.f} 0 68 68`:'0 0 105 68');
+ const ar=(a,b,c,d)=>{const x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y);if(l<7)return'';const e=[b[0]-x/l*3.4,b[1]-y/l*3.4];return`<path d="M${a}Q${(a[0]+b[0])/2-y*.12} ${(a[1]+b[1])/2+x*.12} ${e}" fill="none" stroke="${c}" stroke-width=".8" stroke-linecap="round" ${d?'stroke-dasharray="1.6 1.6"':''} marker-end="url(#${c=='#4f7dff'?'mb':c=='#e5484d'?'mr':'mk'})"/>`};
+ let a='<defs>'+[['mb','#4f7dff'],['mr','#e5484d'],['mk','#e9eef7']].map(m=>`<marker id="${m[0]}" viewBox="0 0 6 6" refX="4" refY="3" markerWidth="4.4" markerHeight="4.4" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="${m[1]}" stroke-width="1.5"/></marker>`).join('')+'</defs>'+(w?map:pitch);
+ p.b.forEach((_,i)=>a+=ar(q.B[i],n.B[i],'#4f7dff'));p.r.forEach((_,i)=>a+=ar(q.R[i],n.R[i],'#e5484d'));if(!w)a+=ar(q.o,n.o,'#e9eef7',1);
+ const mg=(x,c,t,id)=>{const f=fresh?x:(id[0]=='b'?q.B:q.R)[id.slice(1)];return`<g class="mag" data-i="${id}" data-x="${x}" style="transform:translate(${f[0]}px,${f[1]}px)">${w?`<rect x="-2.7" y="-2.2" width="5.4" height="5.4" rx=".7" fill="rgba(6,12,30,.4)"/><rect x="-2.7" y="-2.7" width="5.4" height="5.4" rx=".7" fill="${c}"/>`:`<circle cy=".5" r="2.7" fill="rgba(6,12,30,.4)"/><circle r="2.7" fill="${c}"/>`}<text font-size="3" fill="#fff" y=".15">${t}</text></g>`};
+ p.r.forEach((_,i)=>a+=mg(n.R[i],'#e5484d',w?p.rl[i]:'','r'+i));p.b.forEach((b,i)=>a+=mg(n.B[i],'#4f7dff',b[0],'b'+i));
+ if(!w)a+=`<circle cx="${n.o[0]}" cy="${n.o[1]}" r="1.25" fill="#fff" stroke="#e9eef7" stroke-width=".55"/>`;
+ else a+=`<text x="${small?p.f+34:52}" y="65" font-size="2.7" fill="#9aa6ba">A armour, I infantry, P planes, D anti-air</text>`;
+ s.innerHTML=a;s.setAttribute('aria-label',`${p.t}: ${p.s[step].n}`);
+ if(!fresh)requestAnimationFrame(()=>requestAnimationFrame(()=>s.querySelectorAll('.mag').forEach(g=>{const[x,y]=g.dataset.x.split(',');g.style.transform=`translate(${x}px,${y}px)`})));
+ $('ptitle').textContent=$('rtitle').textContent=p.t;$('note').textContent=p.s[step].n;$('r-w').textContent=p.w;$('r-t').textContent=p.g;$('r-r').textContent=p.k;
+ document.querySelectorAll('.steps button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==step))}
+function list(){const cs=['All',...new Set(P.filter(p=>p.m==mode).map(p=>p.c))];
+ $('phases').innerHTML=cs.map(c=>`<button aria-pressed="${c==phase}" data-c="${c}">${c}</button>`).join('');
+ $('list').innerHTML=P.map((p,i)=>p.m==mode&&(phase=='All'||p.c==phase)?`<button data-p="${i}" aria-pressed="${i==cur}"><b>${p.t}</b><i>${p.c}</i><span>${p.w}</span></button>`:'').join('')}
+const C=[
+['Situation Scout','What is actually going wrong?','Free, 3 plans','A short diagnosis and three things to do first'],['Shape Mapper','Where should everyone stand?','Free, 3 plans','Adds a shape diagram and basic roles'],['Tactics Analyst','What do we do, and when?','£10 once','Adds a four-phase plan with triggers for when to change. Unlimited use'],['Opposition Decoder','What will they do next?','£15 once','Adds their patterns, your counter-moves and three numbers to track'],['System Architect','How do we build this into the team?','£20 once','Adds a full setup checklist, squad fit and a training plan'],['Performance Director','What if it stops working?','£25 once','Adds targets, a Plan B and a Plan C, and when to switch'],['Command Pro','What are all the ways this can go?','£15 a month','Every coach for football and war games, the scenario matrix and future premium tools']];
+const W=[
+['The main danger','<p>The danger is the free man at the back post when your winger stays high, more than their four strikers.</p><ul><li>Bring both wingers level with midfield.</li><li>Stop the cross at source, do not just defend the box.</li><li>Leave one man up so clearances stick.</li></ul>'],
+['Where everyone stands','<p>5-4-1. Your 6 drops between the centre-backs, wing-backs take their wide forwards, 9 stays on the halfway line. It is on the board under “Protect a one-goal lead”.</p>'],
+['The last 12 minutes','<table><tr><th>78–82</th><td>Change shape at the next dead ball. Win throw-ins high.</td></tr><tr><th>82–86</th><td>Sit in a mid-block and press only when they pass backwards.</td></tr><tr><th>86–90</th><td>Fresh legs wide. Clear to the 9, then move up together.</td></tr><tr><th>Added time</th><td>Ball in the corner. Nobody dives in.</td></tr></table>'],
+['What they will do','<p>Two in midfield means they skip it: early diagonals to the far forward. Their full-backs will be tired and high, so the space behind them is yours.</p><ul><li>Count their crosses. More than four in five minutes means get tighter wide.</li><li>Count second balls outside your box.</li><li>Count passes your 9 keeps.</li></ul>'],
+['Build it into the team','<ul><li>Train it: 10 minutes a week, 7 v 9, defending a one-goal lead.</li><li>Roles: name who moves into the back five before kick-off.</li><li>Squad: you need one winger who can play wing-back.</li></ul>'],
+['Plan B and Plan C','<table><tr><th>If they equalise</th><td>Straight back to 4-3-3. Do not sit on a draw in a shape built to defend.</td></tr><tr><th>If you cannot get out</th><td>5-3-2. Second striker gives you another target.</td></tr></table>'],
+['Every way this ends','<table><tr><th>They score early</th><td>Plan B by the restart.</td></tr><tr><th>They get a man sent off</th><td>Keep five, push wing-backs, kill it with the ball.</td></tr><tr><th>You lose a man</th><td>5-3-1. Give up the wings, never the middle.</td></tr><tr><th>Nothing changes</th><td>Hold your shape and do not get bored.</td></tr></table>']];
+function coaches(){$('clist').innerHTML=C.map((c,i)=>`<button data-k="${i}" aria-pressed="${i==coach}"><b>${c[1]}</b><span>${c[0]}</span><i>${c[2]}</i></button>`).join('');
+ $('sheet').innerHTML=`<h3>${C[coach][0]}</h3><p class="q">${C[coach][1]}</p>`+W.slice(0,coach+1).map((w,i)=>`<section class="${i==coach?'new':''}"><h4>${w[0]}</h4>${w[1]}</section>`).reverse().join('')+(coach<6?`<p class="no">Doesn't cover: ${W.slice(coach+1).map(w=>w[0]).join('; ')}.</p>`:'')+'<small>Example answer written for this page.</small>';
+ $('ptab').innerHTML=C.map(c=>`<tr><td>${c[0]}</td><td>${c[3]}</td><td>${c[2]}</td></tr>`).join('')}
+const Q={f:{g:['Football Manager 2026','EA SPORTS FC 26','Match breakdown','Coaching my own team'],sl:'How is it going?',s:['Winning','Level','Losing','Before the game'],pl:'What keeps hurting you?',p:["Can't break them down","Can't play out",'Countered on','Crosses','Out-numbered in midfield']},
+w:{g:['Conflict of Nations','Another fictional war game'],sl:'How is it going?',s:['Ahead','Even','Behind','Just started'],pl:'What keeps hurting you?',p:['Bigger army','Air attacks','Two fronts','Running out of resources',"Can't take a city"]}};
+const want=[['The quick answer',0],['A shape to copy',1],['A full plan',2],['How to beat this opponent',3],['A long-term fix',4],['Backup plans',5]];
+let pick={s:0,p:3,w:2};
+const chips=(id,a,k)=>$(id).innerHTML=a.map((t,i)=>`<button type="button" data-g="${k}" data-v="${i}" aria-pressed="${pick[k]==i}">${esc(t)}</button>`).join('');
+function brief(newMode){const q=Q[mode];if(newMode)$('b-game').innerHTML=q.g.map(g=>`<option>${g}</option>`).join('');$('l-state').textContent=q.sl;$('l-pain').textContent=q.pl;chips('c-state',q.s,'s');chips('c-pain',q.p,'p');chips('c-want',want.map(x=>x[0]),'w');
+ const c=C[want[pick.w][1]];$('o-coach').textContent=`Best fit: ${c[0]}, ${c[2].toLowerCase()}`;
+ $('o-text').textContent=`Game: ${$('b-game').value}\nSituation: ${q.s[pick.s].toLowerCase()}\nProblem: ${q.p[pick.p].toLowerCase()}\nI want: ${want[pick.w][0].toLowerCase()}`+($('b-more').value.trim()?'\n'+$('b-more').value.trim():'')}
+const setMode=m=>{mode=m;phase='All';cur=P.findIndex(p=>p.m==m);step=m=='f'?2:2;pick={s:0,p:m=='f'?3:0,w:2};$('m-f').setAttribute('aria-pressed',m=='f');$('m-w').setAttribute('aria-pressed',m=='w');draw(1);list();brief(1)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id=='m-f')setMode('f');else if(b.id=='m-w')setMode('w');else if(d.s!=null){step=+d.s;draw()}
+ else if(d.c){phase=d.c;list()}else if(d.p!=null){cur=+d.p;step=0;draw(1);list();$('board').scrollIntoView();setTimeout(()=>{if(step==0){step=1;draw()}},1500)}
+ else if(d.k!=null){coach=+d.k;coaches()}else if(d.g){pick[d.g]=+d.v;brief()}
+ else if(b.id=='useit'){$('b-more').value=`${P[cur].t}: ${P[cur].w}`;brief();$('brief').scrollIntoView()}
+ else if(b.id=='copy')navigator.clipboard.writeText($('o-text').textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy brief',1600)},()=>{b.textContent='Select the text to copy'})});
+$('b-more').addEventListener('input',()=>brief());$('b-game').addEventListener('change',()=>brief());
+let g=null;$('svg').addEventListener('pointerdown',e=>{g=e.target.closest('.mag');if(g){g.classList.add('drag');$('svg').setPointerCapture(e.pointerId)}});
+$('svg').addEventListener('pointermove',e=>{if(!g)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('svg').getScreenCTM().inverse());g.style.transform=`translate(${Math.max(3,Math.min(102,p.x))}px,${Math.max(3,Math.min(65,p.y))}px)`});
+for(const t of['pointerup','pointercancel'])$('svg').addEventListener(t,()=>{g&&g.classList.remove('drag');g=null});
+let was;const ro=new ResizeObserver(()=>{const s=$('svg').clientWidth<560;if(s!==was){was=s;draw(1)}});
+const st=window.claude?.hot?.data;setMode(st?.mode||'f');if(st){cur=st.cur;coach=st.coach;pick=st.pick;$('b-more').value=st.more||'';draw(1);list();brief()}
+coaches();ro.observe($('svg'));window.claude?.hot?.snapshot?.(()=>({mode,cur,coach,pick,more:$('b-more').value}));
+}</script><script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js"></script>
+<script>
+// Motion kit: smooth scroll, and the headline lines rise from a mask on load. No scroll reveals.
+if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if(window.Lenis){const lenis=new Lenis({anchors:true,allowNestedScroll:true});gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+ if(window.SplitText){gsap.registerPlugin(SplitText);document.fonts.ready.then(()=>{const sp=new SplitText('h1',{type:'lines',mask:'lines'});gsap.from(sp.lines,{yPercent:110,duration:.6,ease:'power3.out',stagger:.07})})}
+}
+</script></body></html>
