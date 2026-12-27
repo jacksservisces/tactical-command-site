@@ -8,27 +8,35 @@
 <meta property="og:url" content="https://tacticalcommand.co.uk/">
 <meta name="twitter:card" content="summary">
 <meta name="description" content="Pick your game and situation, watch the moves, tap what you have and get a plan with the screens and buttons to use in your game.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.css">
-<link rel="stylesheet" href="site.css?v=2796e499">
+<link rel="stylesheet" href="lib/lenis.css">
+<link rel="preload" href="lib/fonts/sofia-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=938f008e">
 </head><body>
 <header class="band top" id="board"><div class="in">
 <nav aria-label="Main"><a class="brand" href="index.html"><b>Tactical Command</b></a><a href="board.html" aria-current="page">Board</a><a href="situations.html">Situations</a><a href="how.html">How it works</a><a href="prices.html">Coaches and prices</a><a href="questions.html">Questions</a></nav>
 <div class="head pghead"><h1>Tactics board</h1><p>Pick your game and what is going wrong. Then tap what you have underneath.</p></div><div class="pick"><div><span class="lab" id="lab-g">Your game</span><div class="mode" role="group" aria-labelledby="lab-g"><button id="m-f" aria-pressed="true">Football</button><button id="m-w" aria-pressed="false">War game</button></div></div>
 <div class="grow"><label class="lab" for="sit">What's going wrong</label><select id="sit"></select></div></div>
-<div class="kit"><div class="zw"><svg id="svg" role="img" aria-label="Tactics board"></svg><div class="zc" id="zc" role="group" aria-label="Zoom the board"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fight">Zoom to the fight</button><button data-z="all">Whole board</button></div></div>
-<p class="key zk" id="zhint">Zoom with the buttons, pinch, or double tap. Drag the board to move around once you are zoomed in.</p>
-<p class="key" id="key"></p><ul class="legend" id="legend" hidden></ul><div class="stacks" id="stacks" hidden></div>
-<div class="bar"><div><h2 class="h3" id="ptitle"></h2><div class="note" id="note" aria-live="polite"></div><dl class="why" id="why"></dl></div>
-<div class="steps" role="group" aria-labelledby="lab-s"><span class="lab" id="lab-s" style="width:100%">Watch it step by step</span><button data-s="0">Problem</button><button data-s="1">Move 1</button><button data-s="2">Move 2</button></div></div>
-<details class="more" id="fitd" open><summary>Fit it to your game</summary>
-<p class="key" style="padding:0 0 4px">Tap what is true for you right now. Your plan underneath changes straight away. When you are happy with it, press Send this to a coach, then Get my plan to read it or download it.</p>
+<div class="kit work" id="work">
+<div class="wbar"><div id="ctry" class="wctry"></div>
+<div class="wfind" id="wfind" hidden><label class="lab" for="find">Find a city</label><input id="find" list="findl" placeholder="Type a city name" autocomplete="off"><datalist id="findl"></datalist></div>
+<div class="wbtn"><button type="button" id="b-lay" aria-expanded="false" aria-controls="wl">Layers and key</button><button type="button" id="b-full" aria-pressed="false">Full screen</button></div></div>
+<div class="wgrid" id="wgrid">
+<aside class="wl" id="wl" hidden aria-label="Map layers and key"><div id="laywrap" hidden><h3>Map layers</h3><div id="layers" class="lay"></div></div><h3>Key</h3><p class="key" id="key"></p><ul class="legend" id="legend" hidden></ul></aside>
+<div class="wc"><div class="zw"><svg id="svg" role="img" aria-label="Tactics board"></svg><div class="zc" id="zc" role="group" aria-label="Zoom the board"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fight">Zoom to the fight</button><button data-z="all">Whole board</button></div></div>
+<div class="bar"><div class="steps" role="group" aria-labelledby="lab-s"><span class="lab" id="lab-s" style="width:100%">Watch it step by step</span><button data-s="0">Problem</button><button data-s="1">Move 1</button><button data-s="2">Move 2</button></div><div><h2 class="h3" id="ptitle"></h2><div class="note" id="note" aria-live="polite"></div><dl class="why" id="why"></dl></div></div>
+<p class="stat" id="stat" aria-live="polite"></p>
+<p class="key zk" id="zhint">Zoom with the buttons, a pinch or a double tap. Drag to move around once you are zoomed in.</p></div>
+<aside class="wr" id="wr" aria-label="Details">
+<div class="tabs" role="tablist" aria-label="Details"><button type="button" role="tab" data-tab="plan" id="t-plan" aria-selected="true" aria-controls="fitd">Your plan</button><button type="button" role="tab" data-tab="stk" id="t-stk" aria-selected="false" aria-controls="p-stk" hidden>Stacks</button><button type="button" role="tab" data-tab="when" id="t-when" aria-selected="false" aria-controls="whend">When to use it</button><button type="button" role="tab" data-tab="setup" id="t-setup" aria-selected="false" aria-controls="setupd">Set-up</button></div>
+<div class="pane" role="tabpanel" id="fitd" data-pane="plan" aria-labelledby="t-plan"><p class="key">Tap what is true for you. Your plan underneath changes straight away.</p>
 <div id="fit"></div><h3 class="fith" id="fith"></h3><ol class="plan" id="plan" aria-live="polite"></ol><h3 class="fith" id="plh" hidden>Your players and their best roles</h3><ul class="plan" id="plp" hidden></ul><h3 class="fith" id="wfh" hidden>Your forces: types, amounts and levels</h3><ul class="plan" id="wfp" hidden></ul><h3 class="fith" id="woh" hidden>Your orders, step by step</h3><ol class="plan" id="wop" hidden></ol><h3 class="fith" id="hwh"></h3><ol class="plan" id="hwp"></ol>
-<button class="btn" id="fitask">Send this to a coach</button></details>
-<details class="more" id="whend"><summary>When to use it, and what can go wrong</summary><dl>
+<button class="btn" id="fitask">Send this to a coach</button></div>
+<div class="pane" role="tabpanel" id="p-stk" data-pane="stk" aria-labelledby="t-stk" hidden><p class="key" id="selinfo"></p><div class="stacks" id="stacks" hidden></div></div>
+<div class="pane" role="tabpanel" id="whend" data-pane="when" aria-labelledby="t-when" hidden><dl>
 <div><dt>When it happens</dt><dd id="r-w"></dd></div><div><dt>Go when you see this</dt><dd id="r-t"></dd></div><div><dt>What can go wrong</dt><dd class="risk" id="r-r"></dd></div></dl>
-<button class="btn" id="useit">Ask a coach about this</button></details>
-<details class="more" id="setupd"><summary>Set it up in your game</summary><dl class="why" id="setup" style="grid-template-columns:1fr;gap:2px 0;margin:0"></dl><p class="key" id="checked" style="padding:12px 0 16px"></p></details></div>
+<button class="btn" id="useit">Ask a coach about this</button></div>
+<div class="pane" role="tabpanel" id="setupd" data-pane="setup" aria-labelledby="t-setup" hidden><dl class="why" id="setup" style="grid-template-columns:1fr;gap:2px 0;margin:0"></dl><p class="key" id="checked" style="padding:12px 0 16px"></p></div>
+</aside></div></div>
 </div></header>
 <section class="band" id="brief"><div class="in"><h2>Ask a coach</h2>
 <p class="lead">Tell a coach your game and what keeps hurting you, and it writes you a plan. The first two coaches are free.</p>
@@ -43,10 +51,10 @@
 <div class="out"><h3 id="o-coach"></h3><pre id="o-text"></pre><div class="row"><button id="copy">Copy brief</button></div><p>Copy your brief, open the coach room and paste it in. Or press Get my plan to read the full plan here and download it.</p><div class="row"><button class="btn" id="getplan">Get my plan</button></div></div></div><div id="planout" hidden><article id="plandoc" tabindex="-1"></article><div class="row" style="display:flex;gap:10px;flex-wrap:wrap;padding:6px 0 18px"><button class="btn" id="pdf">Download PDF</button></div></div></details></div></section>
 <footer class="band"><div class="in"><div><h2>One new move, every week</h2><p style="margin-top:12px">The Tactical Briefing is one email a week with one situation worked through. Unsubscribe any time.</p><a class="btn" href="https://tactical-command.jackaucott05.chatgpt.site/">Join the briefing</a></div>
 <div><ul><li><a href="board.html#board">Board</a></li><li><a href="questions.html#questions">Questions</a></li><li><a href="https://tactical-command.jackaucott05.chatgpt.site/privacy">Privacy</a></li><li><a href="https://tactical-command.jackaucott05.chatgpt.site/terms">Terms</a></li></ul><p>War-game advice covers fictional games only. Plans are written by AI coaches. Tactical Command is not connected to the makers of Football Manager, EA SPORTS FC or Supremacy: WW3. Need help? Use Command Help in the coach room.</p></div></div></footer>
-<script src="app.js?v=2796e499"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js"></script>
+<script src="app.js?v=938f008e"></script>
+<script src="lib/gsap.min.js"></script>
+<script src="lib/SplitText.min.js"></script>
+<script src="lib/lenis.min.js"></script>
 <script>
 // Motion kit: smooth scroll, and the headline lines rise from a mask on load. No scroll reveals.
 if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
