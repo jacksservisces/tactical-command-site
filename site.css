@@ -139,6 +139,8 @@ footer a{color:var(--ink)}footer .btn{margin-top:18px}footer ul{list-style:none;
 .qa details ul{padding-left:20px;max-width:66ch}.qa details li{margin-bottom:6px}.qa h3{margin:40px 0 0}.qa .flag{margin-top:10px;color:var(--soft);font-size:15px}
 .qa mark{background:rgba(143,176,255,.18);color:var(--ink);padding:0 4px;border-radius:3px}
 
+.legal .in{max-width:900px}.legal h2{font-size:26px;margin:34px 0 10px}.legal h2:first-child{margin-top:0}.legal p,.legal li{max-width:72ch;color:var(--ink)}.legal ul{padding-left:22px;margin:8px 0}.legal li{margin-bottom:6px}.legal a{color:var(--acc)}.legal .ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:12px 0}.legal .ctl label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.legal .ctl input{width:22px;height:22px;accent-color:var(--acc)}.legal .ctl button{background:rgba(255,255,255,.09);color:var(--ink);padding:0 16px}.legal .upd{color:var(--soft);font-size:15px}
+
 nav .brand{margin-right:auto;padding:0;text-decoration:none}nav .brand b{margin:0}nav a[aria-current]{color:var(--acc);text-decoration:underline;text-underline-offset:6px}
 .pghead{margin-bottom:8px}.pghead p{font-size:19px;margin-top:12px}
 .go{list-style:none;margin:24px 0 0;padding:0;max-width:820px;border-top:1px solid var(--line)}.go li{border-bottom:1px solid var(--line)}
