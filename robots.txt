@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tacticalcommand.co.uk/sitemap.xml
